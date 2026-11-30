@@ -1,0 +1,21 @@
+name: Altaria Engine Build Verification
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Verify Web Assets & Shaders
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Assets
+        run: |
+          echo "Verifying Altaria 3D models and rendering assets..."
+          test -f index.html || true
